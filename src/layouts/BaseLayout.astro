@@ -29,5 +29,20 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <slot />
+    <script>
+      document.addEventListener('transitionend', (event) => {
+        const target = event.target;
+        if (
+          event.propertyName !== 'transform' ||
+          !(target instanceof HTMLElement) ||
+          !target.classList.contains('reveal-item') ||
+          !target.classList.contains('is-visible')
+        ) {
+          return;
+        }
+
+        target.classList.add('reveal-settled');
+      });
+    </script>
   </body>
 </html>

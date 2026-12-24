@@ -18,12 +18,10 @@ import { site } from '../../data/site';
   @keyframes about-scroll-reveal {
     from {
       opacity: 0.82;
-      filter: blur(2px);
       transform: translateY(14px) scale(0.99);
     }
     to {
       opacity: 1;
-      filter: blur(0);
       transform: translateY(0) scale(1);
     }
   }
@@ -36,7 +34,7 @@ import { site } from '../../data/site';
   @supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
     .section .reveal-item,
     .section :global(.about-card.reveal-item) {
-      animation: about-scroll-reveal linear both;
+      animation: about-scroll-reveal linear backwards;
       animation-timeline: view();
       animation-range: entry 0% entry 100%;
     }
@@ -44,18 +42,15 @@ import { site } from '../../data/site';
   .section.reveal-ready .reveal-item,
   .section.reveal-ready :global(.about-card.reveal-item) {
     opacity: 0;
-    filter: blur(4px);
     transform: translateY(24px);
     transition:
       opacity 820ms ease,
-      filter 820ms ease,
       transform 900ms cubic-bezier(0.2, 0.75, 0.25, 1);
   }
   .section.reveal-ready :global(.about-card.reveal-item) { transition-delay: 140ms; }
   .section.reveal-ready .reveal-item.is-visible,
   .section.reveal-ready :global(.about-card.reveal-item.is-visible) {
     opacity: 1;
-    filter: blur(0);
     transform: translateY(0);
   }
   .section :global(.about-card) {
@@ -80,8 +75,6 @@ import { site } from '../../data/site';
       0 3px 10px rgba(50, 64, 90, 0.08),
       inset 0 1px 0 rgba(255, 255, 255, 0.96),
       inset 0 -1px 0 rgba(255, 255, 255, 0.38);
-    -webkit-backdrop-filter: blur(24px) saturate(180%);
-    backdrop-filter: blur(24px) saturate(180%);
     isolation: isolate;
   }
   .profile-frame::before,
@@ -158,8 +151,6 @@ import { site } from '../../data/site';
     .profile-frame {
       border-color: rgba(200, 205, 215, 0.9);
       background: #fff;
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
     }
   }
 </style>

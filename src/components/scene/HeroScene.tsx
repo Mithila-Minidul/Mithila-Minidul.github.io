@@ -47,6 +47,32 @@ function Backdrop() {
   return null;
 }
 
+const SCENE_FPS = 30;
+const FRAME_INTERVAL = 1000 / SCENE_FPS;
+
+function FrameTicker({ active }: { active: boolean }) {
+  const invalidate = useThree((state) => state.invalidate);
+
+  useEffect(() => {
+    if (!active) return;
+
+    let raf = 0;
+    let previous = 0;
+    const tick = (time: number) => {
+      if (time - previous >= FRAME_INTERVAL) {
+        previous = time;
+        invalidate();
+      }
+      raf = requestAnimationFrame(tick);
+    };
+
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [active, invalidate]);
+
+  return null;
+}
+
 function RenderStaticFrame({ enabled }: { enabled: boolean }) {
   const invalidate = useThree((state) => state.invalidate);
 
@@ -60,6 +86,7 @@ function RenderStaticFrame({ enabled }: { enabled: boolean }) {
 export default function HeroScene() {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
+  const [scrolling, setScrolling] = useState(false);
   const [lowPower, setLowPower] = useState(() => typeof window !== 'undefined' && isLowPowerDevice());
   const [reduceMotion, setReduceMotion] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -73,30 +100,49 @@ export default function HeroScene() {
     motionPreference.addEventListener('change', updateMotionPreference);
     viewportPreference.addEventListener('change', updateDeviceProfile);
 
-    const io = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    const io = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.02 });
     const element = ref.current;
     if (element) io.observe(element);
+
+    let scrollTimer = 0;
+    const handleScroll = () => {
+      setScrolling(true);
+      window.clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(() => setScrolling(false), 140);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
 
     return () => {
       motionPreference.removeEventListener('change', updateMotionPreference);
       viewportPreference.removeEventListener('change', updateDeviceProfile);
       io.disconnect();
+      window.removeEventListener('scroll', handleScroll);
+      window.clearTimeout(scrollTimer);
     };
   }, []);
+
+  const animating = visible && !scrolling && !reduceMotion;
 
   return (
     <div ref={ref} style={{ position: 'absolute', inset: 0 }} aria-hidden="true">
       <Canvas
         flat
-        dpr={lowPower ? 1 : [1, 1.25]}
+        dpr={1}
         gl={{
           alpha: false,
           antialias: !lowPower,
+          stencil: false,
           powerPreference: lowPower ? 'low-power' : 'high-performance',
         }}
-        frameloop={visible ? (reduceMotion ? 'demand' : 'always') : 'never'}
+        frameloop="demand"
         camera={{ position: [0, 0, 7], fov: 35 }}
+        onCreated={({ gl }) => {
+          // One shared half-resolution transmission buffer instead of a full
+          // render pass per glass mesh; the refractive blur hides the lower res.
+          gl.transmissionResolutionScale = 0.5;
+        }}
       >
+        <FrameTicker active={animating} />
         <Backdrop />
         <RenderStaticFrame enabled={visible && reduceMotion} />
         <Environment resolution={lowPower ? 128 : 192}>

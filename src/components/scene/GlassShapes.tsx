@@ -5,6 +5,8 @@ import type { Group } from 'three';
 
 const Glass = ({ lowPower }: { lowPower: boolean }) => (
   <MeshTransmissionMaterial
+    transmissionSampler
+    resolution={1}
     transmission={1}
     thickness={0.6}
     roughness={0.08}
@@ -12,7 +14,6 @@ const Glass = ({ lowPower }: { lowPower: boolean }) => (
     chromaticAberration={lowPower ? 0.02 : 0.04}
     anisotropicBlur={lowPower ? 0.05 : 0.2}
     samples={lowPower ? 2 : 4}
-    resolution={lowPower ? 256 : 384}
     backside={false}
   />
 );
@@ -55,7 +56,7 @@ export default function GlassShapes({ reduceMotion, lowPower }: GlassShapesProps
     introStart.current ??= clock.elapsedTime;
     const progress = Math.min(1, (clock.elapsedTime - introStart.current) / 1.9);
     const eased = 1 - Math.pow(1 - progress, 4);
-    const blend = Math.min(1, delta * 5);
+    const blend = Math.min(1, Math.min(delta, 1 / 30) * 5);
 
     group.current.scale.setScalar(scale * (0.12 + eased * 0.88));
     group.current.position.x = baseX + (1 - eased) * 0.6;

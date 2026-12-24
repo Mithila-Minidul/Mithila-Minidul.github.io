@@ -32,17 +32,14 @@ import { site } from '../../data/site';
   h2 { margin-bottom: 40px; }
   .section.reveal-ready .reveal-item {
     opacity: 0;
-    filter: blur(5px);
     transform: translateY(24px) scale(0.99);
     transition:
       opacity 760ms ease,
-      filter 760ms ease,
       transform 860ms cubic-bezier(0.2, 0.75, 0.25, 1);
   }
   .section.reveal-ready .contributions-panel { transition-delay: 140ms; }
   .section.reveal-ready .reveal-item.is-visible {
     opacity: 1;
-    filter: blur(0);
     transform: translateY(0) scale(1);
   }
   .section :global(.contributions-card) { padding: clamp(20px, 4vw, 36px); }
