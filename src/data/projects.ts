@@ -165,32 +165,96 @@ export const projects: Project[] = [
             ],
           },
         },
-  /*{
-    title: 'Project three',
-    summary: 'Add a concise summary of the project and its impact.',
-    tags: ['Your', 'Stack'],
-    previews: [
-      { src: '/projects/project-three/01-overview.svg', alt: 'Project three mock preview: overview' },
-      { src: '/projects/project-three/02-workspace.svg', alt: 'Project three mock preview: workspace' },
-      { src: '/projects/project-three/03-insights.svg', alt: 'Project three mock preview: insights view' },
-      { src: '/projects/project-three/04-settings.svg', alt: 'Project three mock preview: settings view' },
-    ],
-    details: {
-      overview:
-        'Short mock content for checking how a compact detail panel expands beneath its card.',
-      highlights: [
-        {
-          title: 'Main feature',
-          text: 'Replace this sample with the most useful capability of the real project.',
-        },
-        {
-          title: 'Outcome',
-          text: 'Add the result, impact, or lesson you want visitors to remember.',
-        },
-      ],
-    },
-  },
   {
+  title: 'MediCore',
+  summary:
+    'A role-based hospital management platform unifying patient care, appointments, clinical records, admissions, laboratory, pharmacy, billing, staff, reporting and administration in one secure workspace.',
+  tags: [
+    'Next.js',
+    'React',
+    'TypeScript',
+    'Tailwind CSS',
+    'NestJS',
+    'Node.js',
+    'Prisma',
+    'PostgreSQL',
+    'Supabase',
+    'Cloudinary',
+    'Vercel',
+  ],
+  repositoryUrl:
+    'https://github.com/Mithila-Minidul/Hospital-Management-System',
+  teamMembers: [
+    {
+      name: 'Mithila Minidul',
+      github: 'https://github.com/Mithila-Minidul',
+      avatarUrl: 'https://github.com/Mithila-Minidul.png',
+    },
+  ],
+  showStackIcons: true,
+  previews: [
+    { src: '/projects/medicore/01.png', alt: 'Project MediCore preview: Landing Page' },
+    { src: '/projects/medicore/02.png', alt: 'Project MediCore preview: Signin Page' },
+    { src: '/projects/medicore/03.png', alt: 'Project MediCore preview: Signup Page'  },
+    { src: '/projects/medicore/04.png', alt: 'Project MediCore preview: Admin Dashboard' },
+    { src: '/projects/medicore/05.png', alt: 'Project MediCore preview: Patients Page' },
+    { src: '/projects/medicore/06.png', alt: 'Project MediCore preview: Appointments Page' },
+    { src: '/projects/medicore/07.png', alt: 'Project MediCore preview: Patient Appointment Details Page' },
+    { src: '/projects/medicore/08.png', alt: 'Project MediCore preview: Patients Admissions Page' },
+    { src: '/projects/medicore/09.png', alt: 'Project MediCore preview: Laboratory Page' },
+    { src: '/projects/medicore/10.png', alt: 'Project MediCore preview: Billing Invoice Creation' },
+    { src: '/projects/medicore/11.png', alt: 'Project MediCore preview: Staff Attendance Page' },
+    { src: '/projects/medicore/12.png', alt: 'Project MediCore preview: Clinic Scheduling Page' },
+    { src: '/projects/medicore/13.png', alt: 'Project MediCore preview: Doctor Profiles Page' },
+    { src: '/projects/medicore/14.png', alt: 'Project MediCore preview: MediCore Reports Section' },
+    { src: '/projects/medicore/15.png', alt: 'Project MediCore preview: PDF Creation' },
+    { src: '/projects/medicore/16.png', alt: 'Project MediCore preview: MediCore Administation Panel' },
+    { src: '/projects/medicore/17.png', alt: 'Project MediCore preview: MediCore Audit trail' },
+  ],
+  details: {
+    overview:
+      'MediCore is a full-stack hospital management system that brings patient care, appointments, clinical records, admissions, laboratory, pharmacy, billing, staff management, reporting and administration into a single role-aware workspace. Seven built-in roles — Admin, Doctor, Nurse, Receptionist, Lab, Pharmacist, Accountant — see only the modules and actions their permissions allow. Every dashboard, list and report is backed by a NestJS and Prisma API over PostgreSQL, with Cloudinary-managed media, secure cookie-based JWT sessions and audit logging. The frontend is built with Next.js 16, React 19 and Tailwind CSS v4, while the backend runs on NestJS 12 and Prisma 7 with Supabase PostgreSQL. It is deployed using Vercel for the frontend and a free SnapDeploy container for the backend.',
+    highlights: [
+      {
+        title: 'Role-Based Hospital Workspace',
+        text: 'Seven distinct roles with backend-enforced permissions for Admin, Doctor, Nurse, Receptionist, Lab, Pharmacist, Accountant. Admins manage users, roles, access requests, permissions and the complete audit trail.',
+      },
+      {
+        title: 'Patient Management & Admin Deletion',
+        text: 'Register, search, edit and review complete patient profiles with avatars, demographics, contact details and visit history. Admins can remove patients with cascading cleanup of related records.',
+      },
+      {
+        title: 'Smart Appointment Booking',
+        text: 'Book, reschedule, cancel and check in patients with daily clinic lists. The booking modal includes type-to-search patient and doctor pickers with avatar previews, keyboard navigation, scrolling selection and full validation.',
+      },
+      {
+        title: 'Complete Clinical Modules',
+        text: 'End-to-end management of medical records, admissions and ward/bed allocation, transfers, observations, discharge, laboratory test catalog and orders, sample tracking, result verification, pharmacy inventory, expiry monitoring, prescriptions and dispensing.',
+      },
+      {
+        title: 'Billing & Financial Operations',
+        text: 'Generate invoices from patient activity, record payments and adjustments, and track outstanding balances with dedicated Accountant access and revenue reporting.',
+      },
+      {
+        title: 'Live Dashboards & Reports',
+        text: 'Role-specific dashboards and detailed operational reports covering clinical activity, laboratory, pharmacy, patients, appointments, staff and revenue — all populated live from the backend database with no hardcoded data.',
+      },
+      {
+        title: 'Staff & Department Management',
+        text: 'Maintain doctors and employees, departments, duty schedules, attendance and leave records, along with profile management and Cloudinary-backed doctor and user photos.',
+      },
+      {
+        title: 'Secure Authentication & Sessions',
+        text: 'JWT access and refresh tokens stored in HTTP-only cookies with automatic session refresh, remember-me support, Argon2 password hashing, email-domain allowlisted registration, admin approval, CORS allowlisting and production-grade Secure SameSite=None cookies.',
+      },
+      {
+        title: 'Deployment-Ready Full-Stack Architecture',
+        text: 'Next.js 16.5, React 19 and Tailwind CSS v4 on the frontend; NestJS 12, Prisma 7, PostgreSQL on Supabase and Cloudinary on the backend. Prisma migrations, pooled and direct database connections, Vercel and SnapDeploy hosting, and free-tier sleep/wake handling are all configured.',
+      },
+    ],
+  },
+},
+  /*{
     title: 'Project four',
     summary: 'Replace with your next project, or remove this card and the grid will adapt.',
     tags: ['Your', 'Stack'],
