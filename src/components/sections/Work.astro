@@ -578,7 +578,12 @@ const previewThumbnail = (src: string) => {
   .preview-dialog-count { flex: 0 0 auto; font-variant-numeric: tabular-nums; }
   .tags { display: flex; flex-wrap: wrap; gap: 9px; margin: auto 0 18px; }
   .tags :global(.tag) {
+    --liquid-x: 50%;
+    --liquid-y: 35%;
+    position: relative;
+    isolation: isolate;
     display: inline-flex;
+    overflow: hidden;
     min-height: 38px;
     align-items: center;
     gap: 8px;
@@ -591,11 +596,51 @@ const previewThumbnail = (src: string) => {
     font-size: 0.84rem;
     font-weight: 600;
     line-height: 1.2;
-    transition: background 160ms ease, border-color 160ms ease;
+    transition:
+      background 200ms ease,
+      border-color 200ms ease,
+      color 180ms ease,
+      box-shadow 260ms ease,
+      transform 360ms var(--spring);
   }
-  .tags :global(.tag:hover) {
-    border-color: rgba(0, 113, 227, 0.18);
-    background: rgba(255, 255, 255, 0.86);
+  .tags :global(.tag)::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(56px circle at var(--liquid-x) var(--liquid-y), rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.5) 34%, rgba(255, 255, 255, 0) 68%),
+      radial-gradient(120% 150% at 8% 0%, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0) 52%),
+      linear-gradient(135deg, rgba(255, 255, 255, 0.82), rgba(226, 241, 255, 0.3) 48%, rgba(255, 255, 255, 0.78) 76%, rgba(218, 236, 255, 0.32));
+    transition: opacity 220ms ease;
+  }
+  .tags :global(.tag .skill-icon) {
+    transition: transform 260ms var(--spring);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .tags :global(.tag:hover) {
+      z-index: 2;
+      border-color: rgba(255, 255, 255, 0.96);
+      background:
+        linear-gradient(160deg, rgba(255, 255, 255, 0.9), rgba(242, 248, 255, 0.58) 52%, rgba(255, 255, 255, 0.86)),
+        rgba(255, 255, 255, 0.72);
+      color: #172033;
+      box-shadow:
+        0 12px 24px -12px rgba(70, 96, 130, 0.22),
+        0 4px 12px -6px rgba(140, 175, 205, 0.16),
+        0 0 0 1px rgba(255, 255, 255, 0.7),
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -7px 12px -9px rgba(165, 205, 240, 0.24);
+      transform: translateY(-2px) scale(1.045);
+    }
+    .tags :global(.tag:hover)::before { opacity: 1; }
+    .tags :global(.tag:hover .skill-icon) {
+      transform: scale(1.14) rotate(-3deg);
+    }
   }
   .project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
   .repository-link {
@@ -710,6 +755,10 @@ const previewThumbnail = (src: string) => {
     .preview-dialog[open]::backdrop { opacity: 1; }
     .preview-track,
     .preview-dialog-image { transition: none; animation: none; }
+    .tags :global(.tag),
+    .tags :global(.tag)::before,
+    .tags :global(.tag .skill-icon) { transition: none; }
+    .tags :global(.tag:hover) { transform: none; }
     .section.reveal-ready .reveal-item,
     .section.reveal-ready .reveal-item.is-visible {
       opacity: 1;
@@ -1084,6 +1133,26 @@ const previewThumbnail = (src: string) => {
       const bounds = card.getBoundingClientRect();
       card.style.setProperty('--mx', `${event.clientX - bounds.left}px`);
       card.style.setProperty('--my', `${event.clientY - bounds.top}px`);
+    });
+  }
+
+  const workTags = document.querySelectorAll<HTMLElement>('#work .tags .tag');
+  for (const tag of workTags) {
+    let bounds: DOMRect | undefined;
+    tag.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      bounds = tag.getBoundingClientRect();
+    });
+    tag.addEventListener('pointermove', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      bounds ??= tag.getBoundingClientRect();
+      tag.style.setProperty('--liquid-x', `${event.clientX - bounds.left}px`);
+      tag.style.setProperty('--liquid-y', `${event.clientY - bounds.top}px`);
+    });
+    tag.addEventListener('pointerleave', () => {
+      bounds = undefined;
+      tag.style.removeProperty('--liquid-x');
+      tag.style.removeProperty('--liquid-y');
     });
   }
 </script>
