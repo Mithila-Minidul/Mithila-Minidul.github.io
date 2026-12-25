@@ -17,7 +17,7 @@ export const projects: Project[] = [
   {
     title: 'BoardMate',
     summary: 'A location-aware housing marketplace connecting boarding seekers with property owners.',
-    tags: ['React Native', 'Expo', 'Node.js', 'Express', 'MongoDB', 'Socket.io', 'Firebase'],
+    tags: ['React Native', 'Expo', 'Node.js', 'Express', 'MongoDB', 'Cloudinary', 'Tailwind CSS'],
     repositoryUrl: '',
     isPrivateRepo: true,
     teamMembers: [ // NEW: Team member avatars
@@ -61,23 +61,35 @@ export const projects: Project[] = [
     ],
     details: {
       overview:
-        'BoardMate is a location-aware housing marketplace that connects Finders looking for boardings with Owners who publish properties. Users can discover nearby boardings within 5 km (default), browse by multiple categories, request a preferred visit date and time (which notifies the owner), and chat in real time with push notifications. The app includes dual registration flows, NIC verification for owners, SMS OTP for mobile number validation, email password reset, account management features, Dark/Light theme, and an optional university proximity search as an additional convenience feature.',
+        'BoardMate is a location-aware housing marketplace that connects Finders looking for boardings with Owners who publish properties. Users can discover nearby boardings with selectable radius options (5 km API default), browse multiple property types, schedule visits by proposing preferred time slots for owner confirmation, and communicate through in-app chat with push notifications. The app includes dual Finder/Owner registration with SMS OTP phone verification, an owner NIC verification workflow reviewed by admins, email OTP password reset, saved listings, account management, light/dark/system themes, and an optional university proximity search for students.',
       highlights: [
       {
         title: 'Dual Registration & Verification',
-        text: 'Separate registration for Finders and Owners, with NIC verification required for owners and SMS OTP for mobile number validation and change.',
+        text: 'Separate Finder and Owner registration flows with SMS OTP phone verification via Text.lk for registration and phone number changes, required NIC photo upload for owners, and an admin NIC review workflow with approval, rejection reasons, and resubmission.',
       },
       {
         title: 'Location-Based Discovery',
-        text: 'Find boardings within 5 km (default), explore multiple property categories, and view listings on an interactive map. Optional university proximity search (auto-detect or manual select) is available as an extra feature specially for University Students.',
+        text: 'Find nearby boardings with selectable radius options (5–30 km or All, with a 5 km API default), browse single rooms, shared rooms, annexes, and apartments, explore listings on an interactive map, and use optional university proximity search for students.',
       },
       {
-        title: 'Visit Requests & Real-time Chat',
-        text: 'Finders can request a suitable visit date and time. Owners receive notifications and both parties can communicate through in-app chat powered by Socket.io with push notifications.',
+        title: 'Visit Scheduling & Notifications',
+        text: 'Finders propose up to five preferred visit time slots; owners confirm a chosen slot or decline, finders can cancel, and status changes trigger in-app and push notifications.',
       },
       {
-        title: 'Secure Account Management',
-        text: 'Email-based password reset, change password, account deletion, custom alerts, and responsive UI with Dark/Light theme support etc.',
+        title: 'In-App Chat',
+        text: 'Polling-based chat supports text, Cloudinary-hosted images, location pins, replies, reactions, and message deletion, with unread counts and push notifications delivered through Expo.',
+      },
+      {
+        title: 'Reviews, Reports & Feedback',
+        text: 'Users can leave one review per boarding and edit or delete their own; owners are notified, admins can hide or delete reviews and act on listing reports, and users can submit app feedback.',
+      },
+      {
+        title: 'Saved Listings & Account Controls',
+        text: 'Save favourite boardings, update profile details, change password, change phone number via SMS OTP, switch between light, dark, and system themes, and delete your account with associated data cleanup.',
+      },
+      {
+        title: 'Owner Tools & Admin Console',
+        text: 'Owners get a dedicated dashboard and a monthly challenge with five tracked tasks, while the React admin console provides user and listing management, NIC verification, immediate or scheduled push broadcasts, audit logs, a favourites leaderboard, and CSV/PDF report exports.',
       },
       ],
     },
