@@ -84,7 +84,8 @@ export const projects: Project[] = [
   },
   {
     title: 'TripCraft',
-    summary: 'AI-integrated Travel Planning & Itinerary Platform',
+    summary:
+      'AI-assisted travel planning platform for Sri Lanka that pairs a 4-agent Gemini workflow with human Travel Agent approval, role-based web dashboards, a Flutter traveler app, PayHere payments, and QR check-in.',
     tags: ['React', 'Python', 'Flutter', '.NET', 'PostgreSQL'],
     repositoryUrl: 'https://github.com/Mithila-Minidul/Travel-Planning-Itinerary-Platform',
     teamMembers: [ // NEW: Team member avatars
@@ -136,35 +137,43 @@ export const projects: Project[] = [
     ],
     details: {
       overview:
-        'TripCraft is a multi-client travel planning and itinerary platform that combines a React/Vite web app, Flutter mobile app, ASP.NET Core REST API, PostgreSQL database, and a Python/FastAPI Agentic AI service. It helps travelers discover destinations and experiences, build budget-aware itineraries, book services, and coordinate local guides, while Travel Agents retain final human oversight of AI-generated plans.',
+        'TripCraft is a multi-client travel planning and itinerary platform for Sri Lanka that combines a React/Vite web app for Admin, Travel Agents and Local Guides, a Flutter mobile app for Travelers, an ASP.NET Core 8 REST API with EF Core and PostgreSQL, and an isolated Python/FastAPI Agentic AI microservice built with LangChain and Google Gemini. Travelers can plan budget-aware trips, browse weather-matched experiences, book and pay via PayHere, check in with QR codes, and leave reviews — while Travel Agents keep final approval authority over every AI-generated itinerary. The AI service never touches the database or clients directly; it works through allow-listed backend tools and persists each workflow run and ordered execution log for auditing.',
       highlights: [
         {
-          title: 'Multi-Agent AI Itinerary Engine',
-          text: 'Specialized Planner → Research → Deterministic Filtering → Budget → Approval agents coordinated by FastAPI + LangChain + Google Gemini. Critical constraints (budget, capacity, time, pacing, guide consistency) are enforced in code, not left to the LLM.',
+          title: 'Four-Agent Agentic AI Workflow',
+          text: 'Planner → Research → Budget → Approval agents orchestrated by FastAPI, LangChain and Google Gemini. Agents return structured schemas, consult allow-listed backend tools for experiences and weather, and apply deterministic budget and approval rules instead of trusting the LLM with critical constraints.',
+        },
+        {
+          title: 'Weather-Aware Experience Research',
+          text: 'The Research agent combines destination, dates, interests, pace and budget with OpenWeatherMap forecasts via backend tools, marking each recommended experience as weather-suitable so itineraries match both traveler preferences and local conditions.',
         },
         {
           title: 'Human-in-the-Loop Control',
-          text: 'Every AI-generated itinerary stays in a pending state until a Travel Agent reviews and approves it. AI never becomes the final operational authority.',
-        },
-        {
-          title: 'Full-Stack Role-Based Platform',
-          text: 'React/Vite web app for Admin, Travel Agent & Local Guide + Flutter mobile app for Travelers, all powered by a single ASP.NET Core API and PostgreSQL.',
-        },
-        {
-          title: 'Complete Travel Operations',
-          text: 'End-to-end management of Destinations, Experiences, Local Guides, Trips, Bookings, Payments (PayHere), Reviews, and user roles with proper authorization.',
+          text: 'Every AI-generated itinerary starts as pending and requires a Travel Agent to approve or reject it with a reason through the AI Review Queue. Only approved trips can be booked by travelers, so AI never becomes the final operational authority.',
         },
         {
           title: 'AI Observability & Audit Trail',
-          text: 'Every AI run is persisted as AgentWorkflow + ordered AgentExecutionLog records so the full planning sequence, timing, and decisions can be inspected and debugged.',
+          text: 'Each run is persisted as an AgentWorkflow with ordered AgentExecutionLog entries capturing agent steps, timing and decisions. Travel Agents can inspect execution logs and AI performance dashboards to debug or improve plans.',
         },
         {
-          title: 'Modular & Independently Deployable',
-          text: 'React (Vercel), .NET API + FastAPI AI service (Railway), PostgreSQL (Supabase), Cloudinary media — each component can scale and evolve separately.',
+          title: 'Complete Traveler Mobile Journey',
+          text: 'Flutter + Provider app for travelers with AI trip building, destination and experience browsing, booking management, PayHere sandbox checkout, QR confirmation and check-in, reviews and profile with secure token storage.',
         },
-            ],
-          },
+        {
+          title: 'Role-Based Web Dashboards',
+          text: 'React/Vite + Tailwind CSS, MUI and Recharts web app for Admin, Travel Agent and Local Guide. Includes guide approvals, destination/category/experience management, trip and AI review queues, booking check-ins, review replies, earnings, analytics, payment and refund dashboards.',
         },
+        {
+          title: 'Payments, Refunds & Trust',
+          text: 'PayHere checkout uses hash-verified payment initiation and server-side verification, backed by tiered refund rules (100% at 7+ days, 50% at 3–6 days, 25% at 1–2 days, none within 24 hours), admin refund processing, Cloudinary media uploads and traveler reviews with guide replies.',
+        },
+        {
+          title: 'Tested & Independently Deployable',
+          text: 'Covered by xUnit backend tests (auth, booking/payment rules, refunds, PayHere gateway), pytest AI agent and workflow tests, React/Flutter tests and a Postman AI workflow E2E collection. React on Vercel, .NET API and FastAPI on Railway, PostgreSQL on Supabase, with Cloudinary and OpenWeatherMap integrations.',
+        },
+      ],
+    },
+  },
   {
   title: 'MediCore',
   summary:
