@@ -218,8 +218,8 @@ import { site } from '../../data/site';
       positionIndicator(link);
     };
 
-    const hashLink = links.find((link) => link.hash === window.location.hash);
-    if (hashLink) setActiveLink(hashLink);
+    let scrollFrame = 0;
+    const firstDestination = destinations[0];
 
     const updateActiveFromScroll = () => {
       scrollFrame = 0;
@@ -236,10 +236,19 @@ import { site } from '../../data/site';
         })
         .at(-1);
 
-      if (current) setActiveLink(current.link);
-      else if (window.scrollY < window.innerHeight * 0.6) {
-        setActiveLink(links.find((link) => link.hash === window.location.hash));
-      } else if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+      if (current) {
+        setActiveLink(current.link);
+        return;
+      }
+
+      // Above the first linked section (in the hero) nothing should be highlighted,
+      // even when the URL still has a hash from an earlier nav click.
+      if (firstDestination && firstDestination.section.getBoundingClientRect().top > focusLine) {
+        setActiveLink(undefined);
+        return;
+      }
+
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
         setActiveLink(destinations.at(-1)?.link);
       }
     };
@@ -270,7 +279,6 @@ import { site } from '../../data/site';
       nav.style.setProperty('--my', `${event.clientY - bounds.top}px`);
     });
 
-    let scrollFrame = 0;
     window.addEventListener(
       'scroll',
       () => {
@@ -287,5 +295,7 @@ import { site } from '../../data/site';
     window.addEventListener('resize', () => {
       if (activeLink) setActiveLink(activeLink, true);
     });
+
+    updateActiveFromScroll();
   }
 </script>
