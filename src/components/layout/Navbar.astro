@@ -221,6 +221,15 @@ import { site } from '../../data/site';
     let scrollFrame = 0;
     const firstDestination = destinations[0];
 
+    const clearUrlHash = () => {
+      if (!window.location.hash) return;
+      window.history.replaceState(
+        window.history.state,
+        '',
+        `${window.location.pathname}${window.location.search}`,
+      );
+    };
+
     const updateActiveFromScroll = () => {
       scrollFrame = 0;
       if (pendingLink) {
@@ -245,6 +254,7 @@ import { site } from '../../data/site';
       // even when the URL still has a hash from an earlier nav click.
       if (firstDestination && firstDestination.section.getBoundingClientRect().top > focusLine) {
         setActiveLink(undefined);
+        clearUrlHash();
         return;
       }
 
